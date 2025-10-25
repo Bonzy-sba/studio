@@ -68,7 +68,7 @@ export default function DashboardPage() {
     if (isConnected) {
       const interval = setInterval(() => {
         setAllData(prevData => [generateNextSensorDataPoint(prevData[0]), ...prevData])
-      }, 2000) // Add new data every 2 seconds
+      }, 3000) // Add new data every 3 seconds
 
       return () => clearInterval(interval)
     }

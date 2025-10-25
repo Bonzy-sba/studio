@@ -8,9 +8,9 @@ function createDataPoint(timestamp: number, previousData?: SensorData): SensorDa
     return {
       timestamp: timestamp,
       datetime: format(date, "yyyy-MM-dd HH:mm:ss"),
-      temperature: parseFloat((previousData.temperature + (Math.random() - 0.5) * 2).toFixed(2)),
-      humidity: parseFloat((previousData.humidity + (Math.random() - 0.5) * 5).toFixed(2)),
-      soil_moisture_percent: parseFloat((previousData.soil_moisture_percent + (Math.random() - 0.5) * 3).toFixed(2)),
+      temperature: parseFloat((previousData.temperature + (Math.random() - 0.5) * 4).toFixed(2)),
+      humidity: parseFloat((previousData.humidity + (Math.random() - 0.5) * 10).toFixed(2)),
+      soil_moisture_percent: parseFloat((previousData.soil_moisture_percent + (Math.random() - 0.5) * 6).toFixed(2)),
       soil_moisture_raw: Math.floor(4095 * (previousData.soil_moisture_percent / 100)),
     };
   }
