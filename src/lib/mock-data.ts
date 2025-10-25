@@ -1,10 +1,21 @@
 import { format } from 'date-fns';
 import { SensorData } from './types';
 
-function createDataPoint(timestamp: number): SensorData {
+function createDataPoint(timestamp: number, previousData?: SensorData): SensorData {
   const date = new Date(timestamp);
   
-  // Simulate daily and hourly cycles
+  if (previousData) {
+    return {
+      timestamp: timestamp,
+      datetime: format(date, "yyyy-MM-dd HH:mm:ss"),
+      temperature: parseFloat((previousData.temperature + (Math.random() - 0.5) * 2).toFixed(2)),
+      humidity: parseFloat((previousData.humidity + (Math.random() - 0.5) * 5).toFixed(2)),
+      soil_moisture_percent: parseFloat((previousData.soil_moisture_percent + (Math.random() - 0.5) * 3).toFixed(2)),
+      soil_moisture_raw: Math.floor(4095 * (previousData.soil_moisture_percent / 100)),
+    };
+  }
+  
+  // Simulate daily and hourly cycles for initial data
   const hour = date.getHours();
   const dayOfYear = (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 0)) / 24 / 60 / 60 / 1000;
   
@@ -35,7 +46,8 @@ export function generateInitialSensorData(count: number): SensorData[] {
   const data: SensorData[] = [];
   let currentTimestamp = new Date().getTime();
   for (let i = 0; i < count; i++) {
-    data.push(createDataPoint(currentTimestamp));
+    const newDataPoint = createDataPoint(currentTimestamp, data[i-1]);
+    data.push(newDataPoint);
     currentTimestamp -= (5 * 60 * 1000); // 5 minutes apart
   }
   return data;
@@ -43,5 +55,5 @@ export function generateInitialSensorData(count: number): SensorData[] {
 
 export function generateNextSensorDataPoint(latestDataPoint: SensorData): SensorData {
     const newTimestamp = new Date().getTime();
-    return createDataPoint(newTimestamp);
+    return createDataPoint(newTimestamp, latestDataPoint);
 }
